@@ -13,7 +13,8 @@ const adapter = new PrismaMariaDb({
   user: dbUrl.username,
   password: decodeURIComponent(dbUrl.password),
   database: dbUrl.pathname.substring(1),
-  ssl: true // <-- Required for TiDB Cloud
+  ssl: true, // <-- Required for TiDB Cloud
+  connectTimeout: 10000
 });
 
 // 3. Initialize Prisma with the adapter
