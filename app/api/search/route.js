@@ -3,6 +3,7 @@ import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 import { NextResponse } from 'next/server';
 
 // 1. Parse the connection string securely
+export const dynamic = 'force-dynamic';
 const dbUrl = new URL(process.env.DATABASE_URL);
 
 // 2. Set up the MariaDB adapter with SSL enabled for TiDB Serverless
