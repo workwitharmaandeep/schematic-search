@@ -1,0 +1,15 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Schematic {
+  id        Int      @id @default(autoincrement())
+  title     String
+  category  String
+  url       String   @unique 
+  createdAt DateTime @default(now())
+}
